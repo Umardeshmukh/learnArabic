@@ -52,16 +52,17 @@ export const AppShell: React.FC<AppShellProps> = ({
   return (
     <div className="min-h-screen bg-white text-[#4B4B4B]">
       {/* Mobile Top Stats Bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b-2 border-[#E5E5E5] bg-white px-4 py-2.5 lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b-2 border-[#E5E5E5] bg-white px-3 py-2.5 lg:hidden">
         <button
           type="button"
           onClick={onGoHomeLanding}
-          className="flex items-center gap-2 text-lg font-black text-[#58CC02]"
+          className="flex shrink-0 items-center gap-1.5 text-base font-black text-[#58CC02]"
         >
-          <MascotOwl size={28} />
-          <span>lisanul quran</span>
+          <MascotOwl size={26} />
+          <span className="hidden xs:inline sm:inline">lisanul quran</span>
         </button>
-        <div className="flex items-center gap-3 text-sm font-extrabold">
+
+        <div className="flex items-center gap-2.5 text-xs font-extrabold sm:gap-3 sm:text-sm">
           <span className="flex items-center gap-1 text-[#FF9600]">
             <Flame className="h-4 w-4 fill-[#FF9600]" />
             {progress.streakDays}
@@ -74,6 +75,30 @@ export const AppShell: React.FC<AppShellProps> = ({
             <Heart className="h-4 w-4 fill-[#FF4B4B]" />
             {progress.hearts}
           </span>
+          <button
+            type="button"
+            onClick={() =>
+              onChangeLangMode(
+                progress.langMode === 'en'
+                  ? 'bilingual'
+                  : progress.langMode === 'bilingual'
+                    ? 'ur'
+                    : 'en',
+              )
+            }
+            aria-label="Cycle display language"
+            className="cursor-pointer rounded-lg border-2 border-[#E5E5E5] bg-[#F7F7F7] px-2 py-1 text-[11px] font-black text-[#1CB0F6]"
+          >
+            {progress.langMode === 'en' ? 'EN' : progress.langMode === 'bilingual' ? 'EN+UR' : 'اردو'}
+          </button>
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-label={progress.soundMuted ? 'Unmute audio' : 'Mute audio'}
+            className="cursor-pointer rounded-lg p-1 text-[#777777] hover:bg-[#F7F7F7]"
+          >
+            {progress.soundMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          </button>
         </div>
       </div>
 
@@ -167,7 +192,34 @@ export const AppShell: React.FC<AppShellProps> = ({
         </aside>
 
         {/* Center Main Content */}
-        <main className="min-w-0 flex-1 px-4 pt-6 pb-24 sm:px-8 lg:pb-12">{children}</main>
+        <main className="min-w-0 flex-1 px-3.5 pt-4 pb-24 sm:px-8 sm:pt-6 lg:pb-12">
+          {/* Compact Daily Goal & Heart Banner on mobile/tablet (<xl) */}
+          {activeTab === 'learn' && (
+            <div className="mx-auto mb-4 flex max-w-[640px] flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#E5E5E5] bg-white px-4 py-3 xl:hidden">
+              <div className="min-w-[160px] flex-1">
+                <div className="flex items-center justify-between text-xs font-extrabold">
+                  <span className="text-[#4B4B4B]">Daily XP Goal</span>
+                  <span className="text-[#58CC02]">
+                    {progress.dailyXpEarned} / {progress.dailyXpGoal} XP
+                  </span>
+                </div>
+                <div className="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#E5E5E5]">
+                  <div className="duo-progress-fill h-full" style={{ width: `${dailyPct}%` }} />
+                </div>
+              </div>
+              {progress.hearts < progress.maxHearts && (
+                <button
+                  type="button"
+                  onClick={onRefillHearts}
+                  className="duo-btn duo-btn-red !h-8 !px-3 !text-[11px]"
+                >
+                  Refill Hearts
+                </button>
+              )}
+            </div>
+          )}
+          {children}
+        </main>
 
         {/* Right Gamification Panel */}
         <aside className="sticky top-0 hidden h-screen w-[340px] shrink-0 flex-col gap-5 px-5 py-6 xl:flex">
@@ -265,7 +317,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Mobile Bottom Nav */}
       <nav
-        className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t-2 border-[#E5E5E5] bg-white py-2 lg:hidden"
+        className="fixed right-0 bottom-0 left-0 z-30 flex items-center justify-around border-t-2 border-[#E5E5E5] bg-white px-1 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] lg:hidden"
         aria-label="Mobile Navigation"
       >
         {NAV_ITEMS.map((item) => {
@@ -276,12 +328,14 @@ export const AppShell: React.FC<AppShellProps> = ({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`flex cursor-pointer flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 ${
+              className={`flex min-w-0 flex-1 cursor-pointer flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 ${
                 active ? 'text-[#1CB0F6]' : 'text-[#AFAFAF]'
               }`}
             >
-              <Icon className="h-6 w-6" />
-              <span className="text-[10px] font-extrabold uppercase">{item.label.split(' ')[0]}</span>
+              <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+              <span className="truncate text-[10px] font-extrabold uppercase">
+                {item.label.split(' ')[0]}
+              </span>
             </button>
           );
         })}

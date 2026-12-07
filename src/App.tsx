@@ -251,6 +251,8 @@ export function App() {
           <ProfileView
             progress={progress}
             totalLessonsCount={totalLessonsCount}
+            onChangeLangMode={(mode) => setProgress((p) => ({ ...p, langMode: mode }))}
+            onToggleSound={() => setProgress((p) => ({ ...p, soundMuted: !p.soundMuted }))}
             onResetProgress={() => {
               localStorage.removeItem(STORAGE_KEY);
               setProgress({ ...DEFAULT_PROGRESS, hasOnboarded: true });

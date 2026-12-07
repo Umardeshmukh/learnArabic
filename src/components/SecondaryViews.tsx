@@ -49,7 +49,7 @@ export const LettersReferenceView: React.FC<{ soundMuted: boolean; langMode: Lan
         </div>
       </div>
 
-      <div dir="rtl" className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-7">
+      <div dir="rtl" className="grid grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-3 md:grid-cols-7">
         {ALPHABET_DATA.map((item) => {
           const glyph =
             vowelMode === 'maftuh'
@@ -64,9 +64,9 @@ export const LettersReferenceView: React.FC<{ soundMuted: boolean; langMode: Lan
               key={item.letter}
               type="button"
               onClick={() => speakArabic(glyph, soundMuted)}
-              className="duo-choice-card flex flex-col items-center justify-center p-3.5 text-center"
+              className="duo-choice-card flex flex-col items-center justify-center p-2.5 text-center sm:p-3.5"
             >
-              <span lang="ar" className="quran-text text-3xl font-bold text-[#4B4B4B]">
+              <span lang="ar" className="quran-text text-2xl font-bold text-[#4B4B4B] sm:text-3xl">
                 {glyph}
               </span>
               <span dir="ltr" className="mt-1.5 text-xs font-extrabold text-[#1CB0F6]">
@@ -223,13 +223,15 @@ export const PracticeHubView: React.FC<{
 export const ProfileView: React.FC<{
   progress: UserProgressState;
   totalLessonsCount: number;
+  onChangeLangMode: (mode: LangMode) => void;
+  onToggleSound: () => void;
   onResetProgress: () => void;
-}> = ({ progress, totalLessonsCount, onResetProgress }) => {
+}> = ({ progress, totalLessonsCount, onChangeLangMode, onToggleSound, onResetProgress }) => {
   return (
     <div className="mx-auto max-w-[660px] space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-[#E5E5E5] bg-white p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-[#E5E5E5] bg-white p-5 sm:p-6">
         <div>
-          <h1 className="text-2xl font-black text-[#4B4B4B]">Arabic Learner Profile</h1>
+          <h1 className="text-xl font-black text-[#4B4B4B] sm:text-2xl">Arabic Learner Profile</h1>
           <p className="mt-1 text-sm font-bold text-[#777777]">
             Lisan-ul-Quran Track • Daily Goal: {progress.dailyGoalMinutes} min ({progress.dailyXpGoal} XP)
           </p>
@@ -242,6 +244,43 @@ export const ProfileView: React.FC<{
           <RotateCcw className="h-4 w-4" />
           Reset Progress
         </button>
+      </div>
+
+      {/* Preferences Card (handy on mobile/tablet) */}
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-[#E5E5E5] bg-white p-5 sm:flex-row sm:items-center">
+        <div>
+          <h2 className="text-sm font-black uppercase tracking-wider text-[#4B4B4B]">
+            Display Language &amp; Sound
+          </h2>
+          <p className="text-xs font-semibold text-[#777777]">
+            Switch explanations between English, Bilingual (EN+Urdu), or Urdu
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="grid grid-cols-3 gap-1 rounded-xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-1">
+            {(['en', 'bilingual', 'ur'] as LangMode[]).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => onChangeLangMode(mode)}
+                className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-extrabold transition ${
+                  progress.langMode === mode
+                    ? 'bg-white text-[#1CB0F6] shadow-xs'
+                    : 'text-[#777777]'
+                }`}
+              >
+                {mode === 'en' ? 'EN' : mode === 'bilingual' ? 'EN+UR' : 'اردو'}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={onToggleSound}
+            className="duo-btn duo-btn-outline !h-10 !px-3 !text-xs"
+          >
+            {progress.soundMuted ? 'Sound Off' : 'Sound On'}
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

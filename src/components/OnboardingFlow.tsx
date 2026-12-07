@@ -92,7 +92,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   return (
     <div className="flex min-h-screen flex-col bg-white">
       {/* Top Progress Header (mirrors /welcome) */}
-      <header className="mx-auto flex w-full max-w-[1000px] items-center gap-4 px-6 pt-8 pb-4">
+      <header className="mx-auto flex w-full max-w-[1000px] items-center gap-3 px-4 pt-4 pb-2 sm:gap-4 sm:px-6 sm:pt-8 sm:pb-4">
         <button
           type="button"
           onClick={handleBack}
@@ -110,7 +110,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto flex w-full max-w-[740px] flex-1 flex-col items-center justify-center px-6 py-6">
+      <main className="mx-auto flex w-full max-w-[740px] flex-1 flex-col items-center justify-center px-4 py-4 sm:px-6 sm:py-6">
         {step === 'intro1' && (
           <div className="flex flex-col items-center text-center">
             <div className="mb-4 rounded-2xl border-2 border-[#E5E5E5] bg-white px-6 py-3 shadow-[0_2px_0_#E5E5E5]">
@@ -377,12 +377,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
       {/* Bottom Fixed Bar (mirrors Duolingo's footer) */}
       <footer className="border-t-2 border-[#E5E5E5] bg-white">
-        <div className="mx-auto flex h-[110px] max-w-[1000px] items-center justify-end px-6">
+        <div className="mx-auto flex h-[84px] max-w-[1000px] items-center justify-end px-4 sm:h-[110px] sm:px-6">
           <button
             type="button"
             disabled={!canContinue}
             onClick={handleContinue}
-            className="duo-btn min-w-[150px]"
+            className="duo-btn w-full sm:w-auto sm:min-w-[150px]"
           >
             Continue
           </button>

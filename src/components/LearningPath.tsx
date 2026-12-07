@@ -49,7 +49,7 @@ export const LearningPath: React.FC<LearningPathProps> = ({
   return (
     <div className="mx-auto max-w-[640px]">
       {/* Section Filter Pills */}
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+      <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto pb-1">
         <button
           type="button"
           onClick={() => setSelectedSectionId('all')}
@@ -101,29 +101,29 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                 <div key={unit.id} className="space-y-7">
                   {/* Duolingo Unit Header Banner */}
                   <div
-                    className="flex items-center justify-between gap-4 rounded-2xl px-6 py-5 text-white shadow-[0_4px_0_rgba(0,0,0,0.16)]"
+                    className="flex flex-col items-start justify-between gap-3 rounded-2xl px-4 py-4 text-white shadow-[0_4px_0_rgba(0,0,0,0.16)] sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5"
                     style={{
                       backgroundColor: style.bg,
                       boxShadow: `0 4px 0 ${style.lip}`,
                     }}
                   >
                     <div>
-                      <p className="text-xs font-extrabold tracking-widest uppercase opacity-90">
+                      <p className="text-[11px] font-extrabold tracking-widest uppercase opacity-90 sm:text-xs">
                         Unit {unit.unitNumber} • {unit.bookPages}
                       </p>
-                      <h3 className="mt-0.5 text-xl font-black">{unit.titleEn}</h3>
+                      <h3 className="mt-0.5 text-lg font-black sm:text-xl">{unit.titleEn}</h3>
                       {showUr && (
                         <p dir="rtl" lang="ur" className="urdu-text text-sm font-bold text-white/95">
                           {unit.titleUr}
                         </p>
                       )}
-                      <p className="mt-1 text-sm font-bold text-white/90">{unit.subtitleEn}</p>
+                      <p className="mt-1 text-xs font-bold text-white/90 sm:text-sm">{unit.subtitleEn}</p>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => onOpenGuidebook(unit)}
-                      className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border-2 border-white/40 bg-black/10 px-4 py-2.5 text-xs font-black tracking-wider uppercase text-white transition hover:bg-black/20"
+                      className="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-black/10 px-4 py-2 text-xs font-black tracking-wider uppercase text-white transition hover:bg-black/20 sm:w-auto sm:py-2.5"
                     >
                       <BookOpen className="h-4 w-4" />
                       Guidebook
@@ -131,7 +131,7 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                   </div>
 
                   {/* Winding Lesson Nodes */}
-                  <div className="relative flex flex-col items-center gap-7 py-3">
+                  <div className="relative flex flex-col items-center gap-6 overflow-x-hidden py-3 sm:gap-7">
                     {unit.lessons.map((lesson: LessonNode, idx: number) => {
                       const offset = SINE_OFFSETS[globalLessonCounter % SINE_OFFSETS.length];
                       globalLessonCounter += 1;
@@ -158,8 +158,8 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                       return (
                         <div
                           key={lesson.id}
-                          className="relative flex flex-col items-center"
-                          style={{ transform: `translateX(${offset}px)` }}
+                          className="path-node-offset relative flex flex-col items-center"
+                          style={{ '--node-offset': `${offset}px` } as React.CSSProperties}
                         >
                           {/* Pulsing START Tooltip on Active Node */}
                           {isCurrent && (

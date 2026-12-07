@@ -25,14 +25,14 @@ export const GuidebookModal: React.FC<GuidebookModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Unit ${unit.unitNumber} Guidebook`}
     >
-      <div className="animate-drawer flex max-h-[88vh] w-full max-w-[720px] flex-col overflow-hidden rounded-3xl border-2 border-[#E5E5E5] bg-white shadow-2xl">
+      <div className="animate-drawer flex max-h-[92vh] w-full max-w-[720px] flex-col overflow-hidden rounded-t-3xl border-2 border-[#E5E5E5] bg-white shadow-2xl sm:max-h-[88vh] sm:rounded-3xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b-2 border-[#E5E5E5] px-6 py-4">
+        <div className="flex items-center justify-between border-b-2 border-[#E5E5E5] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF4FF] text-[#1CB0F6]">
               <BookOpen className="h-5 w-5" />
@@ -56,7 +56,7 @@ export const GuidebookModal: React.FC<GuidebookModalProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 space-y-6 overflow-y-auto p-6">
+        <div className="flex-1 space-y-5 overflow-y-auto p-4 sm:space-y-6 sm:p-6">
           {/* Summary */}
           <div className="rounded-2xl border-2 border-[#E5E5E5] bg-[#F7F7F7] p-5">
             {showEn && (
@@ -119,11 +119,11 @@ export const GuidebookModal: React.FC<GuidebookModalProps> = ({
                 )}
               </div>
               <div className="overflow-x-auto rounded-2xl border-2 border-[#E5E5E5]">
-                <table className="w-full border-collapse text-left text-sm">
+                <table className="w-full border-collapse text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-[#4B4B4B] text-white">
                       {unit.guidebook.table.headers.map((h) => (
-                        <th key={h} className="px-4 py-2.5 font-extrabold">
+                        <th key={h} className="px-2.5 py-2 font-extrabold sm:px-4 sm:py-2.5">
                           {h}
                         </th>
                       ))}
@@ -139,8 +139,8 @@ export const GuidebookModal: React.FC<GuidebookModalProps> = ({
                               key={ci}
                               dir={hasArabic ? 'rtl' : 'ltr'}
                               lang={hasArabic ? 'ar' : 'en'}
-                              className={`px-4 py-2.5 font-bold ${
-                                hasArabic ? 'quran-text text-lg text-[#042C60]' : 'text-[#4B4B4B]'
+                              className={`px-2.5 py-2 font-bold sm:px-4 sm:py-2.5 ${
+                                hasArabic ? 'quran-text text-base text-[#042C60] sm:text-lg' : 'text-[#4B4B4B]'
                               }`}
                             >
                               {cell}

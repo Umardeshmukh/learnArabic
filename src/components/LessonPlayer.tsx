@@ -334,7 +334,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   return (
     <div className="flex min-h-screen flex-col bg-white">
       {/* Top Progress & Hearts Bar (mirrors /lesson) */}
-      <header className="mx-auto flex w-full max-w-[1000px] items-center gap-4 px-6 pt-7 pb-4">
+      <header className="mx-auto flex w-full max-w-[1000px] items-center gap-3 px-4 pt-4 pb-2 sm:gap-4 sm:px-6 sm:pt-7 sm:pb-4">
         <button
           type="button"
           onClick={onQuit}
@@ -379,10 +379,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
       </header>
 
       {/* Center Stage */}
-      <main className="mx-auto flex w-full max-w-[700px] flex-1 flex-col justify-center px-6 py-6">
-        <div className="mb-7">
+      <main className="mx-auto flex w-full max-w-[700px] flex-1 flex-col justify-center px-4 py-4 sm:px-6 sm:py-6">
+        <div className="mb-5 sm:mb-7">
           {showEn && (
-            <h1 className="text-2xl font-black text-[#4B4B4B] sm:text-[28px]">
+            <h1 className="text-xl font-black text-[#4B4B4B] sm:text-[28px]">
               {currentEx.promptEn}
             </h1>
           )}
@@ -390,7 +390,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             <p
               dir="rtl"
               lang="ur"
-              className="urdu-text mt-1 text-lg font-bold text-[#58A700]"
+              className="urdu-text mt-1 text-base font-bold text-[#58A700] sm:text-lg"
             >
               {currentEx.promptUr}
             </p>
@@ -399,8 +399,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         {/* 1. Glyph / Word -> Sound / Grammar Choice */}
         {currentEx.type === 'glyph_sound' && (
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[240px_1fr]">
-            <div className="relative flex min-h-[200px] flex-col items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white p-6 shadow-[0_3px_0_#E5E5E5]">
+          <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-[240px_1fr] sm:gap-6">
+            <div className="relative flex min-h-[140px] flex-col items-center justify-center rounded-2xl border-2 border-[#E5E5E5] bg-white p-4 shadow-[0_3px_0_#E5E5E5] sm:min-h-[200px] sm:p-6">
               <button
                 type="button"
                 onClick={() => speakArabic(currentEx.audioText ?? currentEx.arabicDisplay, soundMuted)}
@@ -462,19 +462,19 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         {/* 2. Audio Listening Choice (What do you hear?) */}
         {currentEx.type === 'listen_select' && (
-          <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[160px_1fr]">
+          <div className="grid grid-cols-1 items-center gap-5 sm:grid-cols-[160px_1fr] sm:gap-6">
             <div className="flex justify-center">
               <button
                 type="button"
                 onClick={() => speakArabic(currentEx.audioText, soundMuted)}
                 aria-label="Play listening prompt"
-                className="duo-btn duo-btn-blue !h-[136px] !w-[136px] !rounded-3xl"
+                className="duo-btn duo-btn-blue !h-[100px] !w-[100px] !rounded-3xl sm:!h-[136px] sm:!w-[136px]"
               >
-                <Volume2 className="h-14 w-14" />
+                <Volume2 className="h-10 w-10 sm:h-14 sm:w-14" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="radiogroup">
               {currentEx.options.map((opt, idx) => {
                 const isSelected = selectedOption === opt.id;
                 const stateAttr =
@@ -518,7 +518,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         {/* 3. Select Correct Arabic Script Card Grid */}
         {currentEx.type === 'script_pick' && (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4" role="radiogroup">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" role="radiogroup">
             {currentEx.options.map((opt, idx) => {
               const isSelected = selectedOption === opt.id;
               const stateAttr =
@@ -541,7 +541,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     speakArabic(opt.arabic, soundMuted);
                     setSelectedOption(opt.id);
                   }}
-                  className="duo-choice-card flex min-h-[168px] flex-col items-center justify-between p-4"
+                  className="duo-choice-card flex min-h-[120px] flex-col items-center justify-between p-3 sm:min-h-[168px] sm:p-4"
                 >
                   <span
                     dir="rtl"
@@ -635,8 +635,8 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
 
         {/* 5. Interactive Match Pairs */}
         {currentEx.type === 'match_pairs' && (
-          <div className="grid grid-cols-2 gap-4">
-            <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+            <div className="flex flex-col gap-2.5 sm:gap-3">
               {currentEx.pairs.map((p) => {
                 const matched = matchedPairIds.includes(p.id);
                 const selected = activeLeftPair === p.id;
@@ -648,11 +648,11 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     data-selected={selected}
                     data-state={matched ? 'correct' : undefined}
                     onClick={() => handleMatchClick('left', p.id)}
-                    className={`duo-choice-card flex min-h-[64px] items-center justify-center px-3 py-2 text-center ${
+                    className={`duo-choice-card flex min-h-[58px] items-center justify-center px-2 py-2 text-center sm:min-h-[64px] sm:px-3 ${
                       matched ? 'opacity-50' : ''
                     }`}
                   >
-                    <span dir="rtl" lang="ar" className="quran-text text-xl font-bold">
+                    <span dir="rtl" lang="ar" className="quran-text text-base font-bold sm:text-xl">
                       {p.arabic}
                     </span>
                   </button>
@@ -660,7 +660,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               })}
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5 sm:gap-3">
               {shuffledRightPairs.map((p) => {
                 const matched = matchedPairIds.includes(p.id);
                 const isWrong = wrongPairFlash === p.id;
@@ -671,7 +671,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                     disabled={matched}
                     data-state={matched ? 'correct' : isWrong ? 'wrong' : undefined}
                     onClick={() => handleMatchClick('right', p.id)}
-                    className={`duo-choice-card flex min-h-[64px] items-center justify-center px-3 py-2 text-center text-sm font-extrabold ${
+                    className={`duo-choice-card flex min-h-[58px] items-center justify-center px-2 py-2 text-center text-xs font-extrabold sm:min-h-[64px] sm:px-3 sm:text-sm ${
                       matched ? 'opacity-50' : ''
                     } ${isWrong ? 'animate-shake' : ''}`}
                   >
@@ -694,13 +694,13 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
               : 'border-[#E5E5E5] bg-white'
         }`}
       >
-        <div className="mx-auto flex min-h-[124px] max-w-[1000px] flex-col justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center">
+        <div className="mx-auto flex min-h-[92px] max-w-[1000px] flex-col justify-between gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:min-h-[124px] sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-5">
           {checkState === 'idle' ? (
-            <>
+            <div className="flex w-full items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handleSkip}
-                className="duo-btn duo-btn-ghost min-w-[140px]"
+                className="duo-btn duo-btn-ghost flex-1 sm:flex-none sm:min-w-[140px]"
               >
                 {currentEx.type === 'listen_select' ? "Can't listen now" : 'Skip'}
               </button>
@@ -708,11 +708,11 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 type="button"
                 disabled={!isSelectionReady}
                 onClick={handleCheck}
-                className="duo-btn min-w-[160px]"
+                className="duo-btn flex-1 sm:flex-none sm:min-w-[160px]"
               >
                 Check
               </button>
-            </>
+            </div>
           ) : checkState === 'correct' ? (
             <>
               <div className="animate-drawer flex items-start gap-4">
